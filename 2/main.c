@@ -14,18 +14,16 @@ int main() {
     if(program[i] == '\0') // '\0' indica o final da string lida
       break;
 
-    current++;
-
     while(1) {
-      if (current >= sizeof(waypoints))
+      current++;
+
+      if (current >= sizeof(waypoints) - 1) // menos 1 para não contar o '\0' no final 
         current = 0;
       
       sum++;
-      
+
       if (program[i] == waypoints[current])
         break;
-
-      current++;
     }
   }
 
