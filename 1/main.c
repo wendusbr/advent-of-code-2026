@@ -2,61 +2,52 @@
 
 int SIZE = 1000;
 
+struct ids {
+  int key;
+  int value;
+};
+
+
 int main() {
   int id;
-  int ids[SIZE];
+  struct ids ids[SIZE];
 
-  // [key, value]
-  int first[2];
-  int second[2];
-  int third[2];
-
-  first[0] = 0;
-  first[1] = 0;
-  second[0] = 0;
-  second[1] = 0;
-  third[0] = 0;
-  third[1] = 0;
-
-  for(int i=0; i<SIZE; i++)
-    ids[i] = 0;
+  for (int i=0; i<SIZE; i++) {
+    ids[i].key = i;
+    ids[i].value = 0;
+  }
 
   while(1) {
     scanf("%d", &id);
 
-    if (id == 0) break;
+    if (id == 0)
+      break;
 
-    ids[id]++;
-
-      if(first[1] < ids[id]) {
-        if (first[0] != id) {
-          third[0] = second[0];
-          third[1] = second[1];
-
-          second[0] = first[0];
-          second[1] = first[1];
-        }
-
-        first[0] = id;
-        first[1] = ids[id];
-      }
-      else if(second[1] < ids[id]) {
-        if (second[0] != id) {
-          third[0] = second[0];
-          third[1] = second[1];
-        }
-
-        second[0] = id;
-        second[1] = ids[id];
-      }
-      else if(third[1] < ids[id]) {
-        third[0] = id;
-        third[1] = ids[id];
-      }
+    ids[id].value++;
   }
 
-  printf("\n%d %d %d\n", third[0], second[0], first[0]);
-  printf("%d\n", third[0]*second[0]*first[0]);
+  struct ids aux;
+
+  for(int i=0; i<SIZE; i++) {
+    for(int j=i+i; j<SIZE; j++) {
+      // Part 1
+      // if(ids[j].value > ids[i].value) {
+      //   aux = ids[i];
+      //   ids[i] = ids[j];
+      //   ids[j] = aux;
+      // }
+
+      // Part 2
+      if(ids[j].value < ids[i].value && ids[j].value != 0 || ids[i].value == 0) {
+        aux = ids[i];
+        ids[i] = ids[j];
+        ids[j] = aux; 
+      }
+    }
+  }
+
+  printf("\n%d %d %d\n", ids[2].key, ids[1].key, ids[0].key);
+  printf("%d\n", ids[2].key*ids[1].key*ids[0].key);
 
   return 0;
 }
